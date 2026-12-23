@@ -183,30 +183,39 @@
     <!-- End of headEnd -->
 	
 <style id="programme-css">[data-framer-name="3 — Meet the Couple"],[data-framer-name="4 — Location & Countdown"]{margin-top:var(--pg-shift,0px)}
-#programme-host{position:absolute;left:0;width:100%;z-index:2;box-sizing:border-box;padding:28px 18px 0;color:#5f250f;
- background:linear-gradient(rgba(229,190,133,0),#e5be85 60px);font-family:"Gotham Book","Gotham Light",sans-serif}
-#programme-host h2{margin:0 0 22px;text-align:center;font:500 30px/1.15 "IvyOra Display Medium",serif;color:#5f250f}
-#programme-host .pg-days{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-#programme-host article{background:#feeee0;border:1.5px solid #c08a2e;border-radius:18px;padding:18px 18px 16px;box-shadow:inset 0 0 0 4px #feeee0,inset 0 0 0 5px rgba(192,138,46,.45),0 5px 12px rgba(95,37,15,.18)}
-#programme-host header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(192,138,46,.55)}
-#programme-host header b{font:500 23px/1.2 "IvyOra Display Medium",serif;color:#ab5626}
-#programme-host header span{font-size:14px}
-#programme-host ul{list-style:none;margin:12px 0 0;padding:0}
-#programme-host li{display:flex;gap:12px;padding:5px 0;font-size:16px;line-height:1.35}
-#programme-host .pg-time{flex:0 0 78px;white-space:nowrap}
-#programme-host .pg-what b{font-family:"Gotham Medium","Gotham Book",sans-serif;font-weight:500}
-#programme-host small{display:block;font-size:13px}
-#programme-host .pg-venue{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(228,188,131,.35);color:#5f250f;text-decoration:none;font-size:14px;line-height:1.4}
-#programme-host .pg-venue b,#programme-host .pg-venue span,#programme-host .pg-venue i{display:block;font-style:normal}
-#programme-host .pg-venue b{font-family:"Gotham Medium","Gotham Book",sans-serif;font-weight:500}
-#programme-host .pg-venue i{margin-top:3px;color:#8f4218;text-decoration:underline}
-#programme-host .pg-phone{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:99px;background:#8f4218;color:#fff;text-decoration:none;font-size:15px}
-@media (min-width:768px){
- #programme-host{padding:40px 32px 0}
- #programme-host h2{font-size:52px;margin-bottom:34px}
- #programme-host .pg-days{display:block;columns:2;column-gap:24px}
- #programme-host article{break-inside:avoid;margin-bottom:24px;padding:22px 24px 20px}
-}
+/* the 6 small cards and the ornaments between them (hidden only when the timeline has been placed) */
+.pg-on [data-framer-name="2 — Wedding Timeline"] :is([data-framer-name="1"],[data-framer-name="2"],[data-framer-name="3"],[data-framer-name="4"],[data-framer-name="5"],[data-framer-name="6"],[data-framer-name="Event Pillars"],[data-framer-name^="Timeline Ornament"],[data-framer-name^="Pillar Ornament"],[data-framer-name="Peacock Ornament"]){visibility:hidden!important;pointer-events:none}
+.pg-on [data-framer-name="2 — Wedding Timeline"] [data-framer-name="Event Pillars"] *{visibility:hidden!important}
+#programme-host{--w:min(calc(100vw - 30px),352px);position:absolute;left:0;width:100%;z-index:2;box-sizing:border-box;color:#5f250f;text-align:center;
+ background:linear-gradient(rgba(229,190,133,0) var(--pg-tex,0px),#e5be85 calc(var(--pg-tex,0px) + 160px));font-family:"Gotham Book","Gotham Light",sans-serif}
+#programme-host .pg-days{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 34px;max-width:1190px;margin:0 auto}
+/* the design's gold frame in three parts, so it grows with the text: top, stretched middle, bottom */
+#programme-host article{position:relative;isolation:isolate;box-sizing:border-box;width:var(--w);min-height:calc(var(--w)*1.14);padding:calc(var(--w)*.18) calc(var(--w)*.1) calc(var(--w)*.515);
+ --art:url("./assets/external/framerusercontent.com/images/TUkRvFIUDwblbb4eewkBlJzZwJw.png?width=1515&height=2342");}
+#programme-host article::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--w)*.462);background:var(--art) top/100% auto no-repeat}
+#programme-host article::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:calc(var(--w)*.668);background:var(--art) bottom/100% auto no-repeat}
+#programme-host .pg-mid{position:absolute;z-index:-1;left:0;right:0;top:calc(var(--w)*.462 - 1px);bottom:calc(var(--w)*.668 - 1px);background:var(--art) 0 57.7%/100% 6000% no-repeat}
+#programme-host header{margin-bottom:14px}
+#programme-host header span{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+#programme-host header b{display:block;font:500 58px/1 "IvyOra Display Medium",serif;color:#ab5626;margin:5px 0 1px}
+#programme-host header i{display:block;font:500 22px/1.2 "IvyOra Display Medium",serif}
+#programme-host ul{list-style:none;margin:0;padding:0}
+#programme-host li{padding:13px 0 0;margin-top:12px;background:linear-gradient(90deg,rgba(192,138,46,0),#c08a2e 35%,rgba(192,138,46,0) 45% 55%,#c08a2e 65%,rgba(192,138,46,0)) top/170px 1px no-repeat;position:relative}
+#programme-host li::before{content:"";position:absolute;top:-5px;left:50%;width:11px;height:11px;margin-left:-5.5px;background:#c08a2e;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+#programme-host li>b{display:block;text-wrap:balance;font:500 24px/1.18 "IvyOra Display Medium",serif;color:#ab5626}
+#programme-host li>span{display:block;margin-top:4px;font-size:15.5px;line-height:1.35}
+#programme-host small{font-size:14px}
+#programme-host a{color:#5f250f;text-decoration:none}
+#programme-host a svg{vertical-align:-2px;margin-right:4px;color:#ab5626}
+#programme-host .pg-at,#programme-host .pg-venue{display:block;line-height:1.4;font-size:14px}
+#programme-host .pg-at{margin-top:4px}
+#programme-host .pg-at b,#programme-host .pg-venue b{font-family:"Gotham Medium","Gotham Book",sans-serif;font-weight:500;text-decoration:underline;text-decoration-color:#c08a2e;text-underline-offset:3px}
+#programme-host .pg-at span,#programme-host .pg-venue span{display:block}
+#programme-host .pg-venue{margin:18px calc(var(--w)*.075) 0}
+#programme-host .pg-venue b{font-size:16px}
+#programme-host .pg-phone{display:inline-block;margin-top:2px;padding:7px 10px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#programme-host .pg-lotus{display:block;margin:4px auto 0;width:130px;height:auto}
+@media (min-width:768px){#programme-host .pg-days{gap:10px 30px}}
 /* full names and parents on the invitation card */
 [data-framer-name^="Groom Name"] p,[data-framer-name^="Bride Name"] p,.framer-drfk4d p,.framer-j4wz4a p,.framer-11upt1c p,.framer-10ci637 p{--framer-font-size:32px!important;white-space:nowrap}
 .framer-16pn0qa p,.framer-xdw7yv p{--framer-font-size:76px!important}
@@ -290,11 +299,12 @@
 <!-- SnippetEnd: rVf5v1Mcg -->
 
     <!-- End of bodyEnd -->
-<template id="programme"><h2>The Full Programme</h2><div class="pg-days"><article><header><b>18th February</b><span>Thursday</span></header><ul><li><span class="pg-time">7:00 PM</span><span class="pg-what"><b>Geet</b></span></li></ul></article><article><header><b>19th February</b><span>Friday</span></header><ul><li><span class="pg-time">8:00 AM</span><span class="pg-what"><b>Chak</b></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=300%2C%20Mangal%20Vihar%2C%20Poultry%20Farm%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener"><b>300, Mangal Vihar</b><span>Poultry Farm, Agra Road, Jaipur, Rajasthan</span><i>Open in Google Maps ↗</i></a><ul><li><span class="pg-time">11:00 AM</span><span class="pg-what"><b>Mehndi-Haldi</b><small>followed by lunch</small></span></li><li><span class="pg-time">3:00 PM</span><span class="pg-what"><b>Bhat</b></span></li><li><span class="pg-time">7:00 PM</span><span class="pg-what"><b>Ladies Sangeet</b></span></li><li><span class="pg-time">7:00 PM</span><span class="pg-what"><b>Cocktail Party</b></span></li><li><span class="pg-time">7:30 PM</span><span class="pg-what"><b>Dinner</b></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener"><b>Chanda Garden</b><span>Agra Road, Jaipur, Rajasthan</span><i>Open in Google Maps ↗</i></a></article><article><header><b>20th February</b><span>Saturday</span></header><ul><li><span class="pg-time">9:00 AM</span><span class="pg-what"><b>Nikasi &amp; Barat Prasthan</b></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener"><b>Chanda Garden</b><span>Agra Road, Jaipur, Rajasthan</span><i>Open in Google Maps ↗</i></a></article><article><header><b>21st February</b><span>Sunday</span></header><ul><li><span class="pg-time">9:00 AM</span><span class="pg-what"><b>Sagai</b></span></li><li><span class="pg-time">10:00 AM</span><span class="pg-what"><b>Barat Prasthan</b></span></li><li><span class="pg-time">12:01 PM</span><span class="pg-what"><b>Panigrahan</b></span></li><li><span class="pg-time">2:00 PM</span><span class="pg-what"><b>Vidai</b></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Rajsa%20Hotel%2C%20Near%20Nayara%20Petrol%20Pump%2C%20Lasani%20Churaha%2C%20Deogarh%2C%20Rajasthan" target="_blank" rel="noopener"><b>Rajsa Hotel</b><span>Near Nayara Petrol Pump, Lasani Churaha, Deogarh, Rajasthan</span><i>Open in Google Maps ↗</i></a><a class="pg-phone" href="tel:+919461294999">Call 94612 94999</a></article><article><header><b>22nd February</b><span>Monday</span></header><ul><li><span class="pg-time">7:00 PM</span><span class="pg-what"><b>Reception &amp; Dinner</b></span></li><li><span class="pg-time">8:00 PM</span><span class="pg-what"><b>Varmala</b></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener"><b>Chanda Garden</b><span>Agra Road, Jaipur, Rajasthan</span><i>Open in Google Maps ↗</i></a></article></div></template><script>(function(){
-  // puts the full programme between the event cards and the mandap once Framer's React owns the page
+<template id="programme"><div class="pg-days"><article><header><span>Thursday</span><b>18</b><i>February</i></header><ul><li><b>Geet</b><span>7:00 PM</span></li></ul></article><article><header><span>Friday</span><b>19</b><i>February</i></header><ul><li><b>Chak</b><span>8:00 AM</span><a class="pg-at" href="https://www.google.com/maps/search/?api=1&amp;query=300%2C%20Mangal%20Vihar%2C%20Poultry%20Farm%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener" aria-label="300, Mangal Vihar: open in Google Maps"><b><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>300, Mangal Vihar</b><span>Poultry Farm, Agra Road, Jaipur</span></a></li><li><b>Mehndi &amp; Haldi</b><span>11:00 AM <small>· followed by lunch</small></span></li><li><b>Bhat</b><span>3:00 PM</span></li><li><b>Ladies Sangeet &amp; Cocktail Party</b><span>7:00 PM <small>· dinner from 7:30 PM</small></span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener" aria-label="Chanda Garden: open in Google Maps"><b><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Chanda Garden</b><span>Agra Road, Jaipur</span></a></article><article><header><span>Saturday</span><b>20</b><i>February</i></header><ul><li><b>Nikasi &amp; Barat Prasthan</b><span>9:00 AM</span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener" aria-label="Chanda Garden: open in Google Maps"><b><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Chanda Garden</b><span>Agra Road, Jaipur</span></a></article><article><header><span>Sunday</span><b>21</b><i>February</i></header><ul><li><b>Sagai</b><span>9:00 AM</span></li><li><b>Barat Prasthan</b><span>10:00 AM</span></li><li><b>Panigrahan</b><span>12:01 PM</span></li><li><b>Vidai</b><span>2:00 PM</span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Rajsa%20Hotel%2C%20Near%20Nayara%20Petrol%20Pump%2C%20Lasani%20Churaha%2C%20Deogarh%2C%20Rajasthan" target="_blank" rel="noopener" aria-label="Rajsa Hotel: open in Google Maps"><b><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Rajsa Hotel</b><span>Near Nayara Petrol Pump, Lasani Churaha, Deogarh</span></a><a class="pg-phone" href="tel:+919461294999">Call 94612 94999</a></article><article><header><span>Monday</span><b>22</b><i>February</i></header><ul><li><b>Reception &amp; Dinner</b><span>7:00 PM</span></li><li><b>Varmala</b><span>8:00 PM</span></li></ul><a class="pg-venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chanda%20Garden%2C%20Agra%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank" rel="noopener" aria-label="Chanda Garden: open in Google Maps"><b><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Chanda Garden</b><span>Agra Road, Jaipur</span></a></article></div><img class="pg-lotus" alt="" src="./assets/external/framerusercontent.com/images/pyLtbhSLIRf4NHAy72amY2aW58.webp?width=330&amp;height=130" width="150" height="59"></template><script>(function(){
+  // puts the timeline under its heading, in place of the 6 small cards, once Framer's React owns the page
   var q=function(n){return [].filter.call(document.querySelectorAll('[data-framer-name="'+n+'"]'),function(e){return e.offsetHeight>0})[0]};
-  var host=document.createElement('section');host.id='programme-host';host.setAttribute('aria-label','Programme');
+  var host=document.createElement('section');host.id='programme-host';host.setAttribute('aria-label','Wedding Timeline');
   host.appendChild(document.getElementById('programme').content.cloneNode(true));
+  [].forEach.call(host.querySelectorAll('article'),function(a){var m=document.createElement('div');m.className='pg-mid';a.insertBefore(m,a.firstChild)});
   var root=document.documentElement,grown=[],last='';
   function place(){
     var tl=q('2 — Wedding Timeline'),lotus=tl&&[].filter.call(tl.querySelectorAll('[data-framer-name="Peacock Ornament"]'),function(e){return e.offsetHeight>0})[0];
@@ -308,9 +318,12 @@
     var y=0,e=lotus;
     if(lotus){while(e&&e!==tl){y+=e.offsetTop;e=e.offsetParent}y+=lotus.offsetHeight}
     else{[].forEach.call(tl.querySelectorAll('p'),function(p){if(p.textContent==='More details below'&&p.offsetHeight){var a=p.closest('[data-framer-name]'),s=0,b=a;while(b&&b!==tl){s+=b.offsetTop;b=b.offsetParent}y=Math.max(y,s+a.offsetHeight+30)}})}
-    var top=tl.offsetTop+y+10,shift=host.offsetHeight+30;
+    var sub=[].filter.call(tl.querySelectorAll('[data-framer-name="Timeline Subtext"]'),function(e){return e.offsetHeight>0})[0];
+    var old=tl.offsetTop+y+10+(innerWidth>767&&innerWidth<1280?230:0)/* the tablet layout has empty space above the mandap */,st=0;e=sub;while(e&&e!==tl){st+=e.offsetTop;e=e.offsetParent}
+    var top=sub?tl.offsetTop+st+sub.offsetHeight+(innerWidth<768?16:40):old,shift=top+host.offsetHeight+30-old;
     var under=tl.offsetTop+Math.min(tl.offsetHeight,bd.offsetTop+bd.offsetHeight);
-    host.style.top=top+'px';host.style.height=(Math.max(under-top,0)+shift)+'px';
+    host.style.setProperty('--pg-tex',Math.max(under-top-170,0)+'px');root.classList.add('pg-on');
+    host.style.top=top+'px';host.style.height=Math.max(under+shift-top,0)+'px';
     root.style.setProperty('--pg-shift','0px');
     for(e=tl.parentElement;e&&e.id!=='main'&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).display!=='contents')grown.push(e);
     var hs=grown.map(function(g){return g.offsetHeight});
