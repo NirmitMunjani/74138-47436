@@ -182,7 +182,8 @@
     
     <!-- End of headEnd -->
 	
-<style id="music-css">#song-btn{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1.5px solid #c9973f;border-radius:50%;background:#fff3e6;color:#8a3f1a;box-shadow:0 4px 14px rgba(70,35,10,.28);cursor:pointer}
+<style id="music-css">html.song-wait,html.song-wait *{touch-action:none!important}
+#song-btn{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1.5px solid #c9973f;border-radius:50%;background:#fff3e6;color:#8a3f1a;box-shadow:0 4px 14px rgba(70,35,10,.28);cursor:pointer}
 #song-btn svg{display:block;pointer-events:none}
 #song-box{position:fixed;right:14px;bottom:68px;z-index:9998;width:240px;height:200px;border:2px solid #c9973f;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 20px rgba(70,35,10,.35)}
 #song-box iframe{width:100%;height:100%;border:0;display:block}
@@ -345,9 +346,9 @@
 })();
 </script><script>(function(){
   // music: in play mode from the moment the page opens (owner, 24 Dec 2026: no "tap to open" screen). Where the browser blocks sound until the
-  // guest touches the page, it starts on the very first touch, click or key, anywhere (links and the RSVP too). The button stops / plays it.
+  // guest touches the page, it starts on the very first touch, click, key or scroll the browser accepts, anywhere (links and the RSVP too). The button stops / plays it.
   // With a song file (@FILE@, from the folder song\) it plays in the background; without one, YouTube's own player plays it on the first click.
-  var id='px6iLZOxT30',title='Pundela (Gulabi Sapera / Titi Robin)',file='./song.mp3',box=null,au=null,want=true,EV=['pointerdown','pointerup','touchend','mousedown','keydown','click'];
+  var id='px6iLZOxT30',title='Pundela (Gulabi Sapera / Titi Robin)',file='./song.mp3',box=null,au=null,want=true,EV=['pointerdown','pointerup','touchend','mousedown','keydown','click','touchstart','touchmove','pointercancel','wheel','scroll','scrollend'],last=0;
   var b=document.createElement('button');b.id='song-btn';b.type='button';
   function show(on){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop the song':'Play the song');b.title=on?'Stop the song':'Play the song';
     b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M11 5 6.5 9H3v6h3.5L11 19z"/>'+(on?'<path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>':'<path d="m16 9.5 5 5m0-5-5 5"/>')+'</svg>'} // speaker = playing, crossed speaker = muted
@@ -355,22 +356,41 @@
   function first(e){
     if(e.target.closest&&e.target.closest('#song-btn'))return; // the button has its own click
     if(!file&&e.type!=='click')return;
+    if(/move|wheel|scroll/.test(e.type)){if(!au||!au.paused||Date.now()-last<200)return;last=Date.now()} // scrolling: a try every 0.2 s, where the browser allows it
     play()}
   function stop(){want=false;wait(false);if(au)au.pause();if(box){box.remove();box=null}show(false)}
   function play(){
     want=true;show(true);
-    if(file){au.play().then(function(){if(want)wait(false);else au.pause()}).catch(function(){});return} // blocked: the next touch tries again
+    if(file){au.play().then(function(){if(want)wait(false);else au.pause()}).catch(function(e){if(e&&e.name==='NotAllowedError')swipe()});return} // blocked: the next touch tries again
     if(box)return;
     box=document.createElement('div');box.id='song-box';
     var f=document.createElement('iframe');f.title=title;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
     f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+id;
     box.appendChild(f);document.body.appendChild(box);wait(false)}
+  // A phone's own scrolling does not unlock sound, a finger lifted from a page that did not scroll does. So for the first swipe only, the browser's
+  // scrolling is off and this code moves the page with the finger (and lets it glide on); after that swipe the page scrolls as usual.
+  var armed=0;
+  function swipe(){
+    if(armed||!('ontouchstart' in window))return;armed=1;
+    var d=document,h=d.documentElement,o={capture:true,passive:false},y=null,t=0,v=0,go=function(n){window.scrollBy({top:n,left:0,behavior:'instant'})};
+    function start(e){if(e.touches.length>1)return end();y=e.touches[0].clientY;t=e.timeStamp;v=0}
+    function move(e){if(y===null)return;if(e.cancelable)e.preventDefault();var n=e.touches[0].clientY,k=y-n,ms=Math.max(1,e.timeStamp-t);go(k);v=.6*k/ms+.4*v;y=n;t=e.timeStamp}
+    function end(e){
+      h.classList.remove('song-wait');d.removeEventListener('touchstart',start,o);d.removeEventListener('touchmove',move,o);d.removeEventListener('touchend',end,o);d.removeEventListener('touchcancel',end,o);
+      if(!e||e.type!=='touchend')return;
+      if(want&&au.paused&&!(e.target.closest&&e.target.closest('#song-btn')))play();
+      if(e.timeStamp-t>80||Math.abs(v)<.05)return;
+      var last=performance.now(),stop=false;d.addEventListener('touchstart',function(){stop=true},{capture:true,passive:true,once:true});
+      requestAnimationFrame(function glide(now){var ms=Math.min(40,Math.max(0,now-last));last=now;if(stop)return;go(v*ms);v*=Math.pow(.997,ms);if(Math.abs(v)>.03)requestAnimationFrame(glide)})}
+    h.classList.add('song-wait');d.addEventListener('touchstart',start,o);d.addEventListener('touchmove',move,o);d.addEventListener('touchend',end,o);d.addEventListener('touchcancel',end,o)}
   b.onclick=function(){if(file?!au.paused:box)stop();else play()};
   show(!!file);document.body.appendChild(b);wait(true);
   if(file){
     au=new Audio(file);au.loop=true;au.preload='auto';play();
     document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(want)play()});
-    window.addEventListener('pageshow',function(){if(want&&au.paused)play()})}
+    window.addEventListener('pageshow',function(){if(want&&au.paused)play()});
+    // a tap made while the page was still loading counts too: the browser remembers it, so look for it until the song runs
+    var ua=navigator.userActivation,t=setInterval(function(){if(!want||!au.paused)clearInterval(t);else if(ua&&ua.hasBeenActive&&!document.hidden)play()},300)}
 })();
 </script></body>
 </html>
