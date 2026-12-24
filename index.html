@@ -182,8 +182,8 @@
     
     <!-- End of headEnd -->
 	
-<style id="music-css">#song-btn{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px;border:1.5px solid #c9973f;border-radius:22px;background:#fff3e6;color:#5f250f;font:600 14px/1 Gotham,Montserrat,system-ui,sans-serif;box-shadow:0 4px 14px rgba(70,35,10,.28);cursor:pointer}
-#song-btn i{font-style:normal;font-size:18px;color:#ab5626}
+<style id="music-css">#song-btn{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1.5px solid #c9973f;border-radius:50%;background:#fff3e6;color:#8a3f1a;box-shadow:0 4px 14px rgba(70,35,10,.28);cursor:pointer}
+#song-btn svg{display:block;pointer-events:none}
 #song-box{position:fixed;right:14px;bottom:68px;z-index:9998;width:240px;height:200px;border:2px solid #c9973f;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 20px rgba(70,35,10,.35)}
 #song-box iframe{width:100%;height:100%;border:0;display:block}
 </style><style id="programme-css">[data-framer-name="3 — Meet the Couple"],[data-framer-name="4 — Location & Countdown"]{margin-top:var(--pg-shift,0px)}
@@ -344,29 +344,33 @@
   setInterval(place,400);addEventListener('resize',function(){setTimeout(place,60)});
 })();
 </script><script>(function(){
-  // music: starts by itself on the guest's first tap on the page (browsers allow no sound before a tap); the button stops / plays it.
-  // With a song file (@FILE@, from the folder song\) it plays in the background; without one, YouTube's own player plays it and stays visible.
-  var id='px6iLZOxT30',title='Pundela (Gulabi Sapera / Titi Robin)',file='./song.mp3',box=null,au=null,done=false;
+  // music: in play mode from the moment the page opens (owner, 24 Dec 2026: no "tap to open" screen). Where the browser blocks sound until the
+  // guest touches the page, it starts on the very first touch, click or key, anywhere (links and the RSVP too). The button stops / plays it.
+  // With a song file (@FILE@, from the folder song\) it plays in the background; without one, YouTube's own player plays it on the first click.
+  var id='px6iLZOxT30',title='Pundela (Gulabi Sapera / Titi Robin)',file='./song.mp3',box=null,au=null,want=true,EV=['pointerdown','pointerup','touchend','mousedown','keydown','click'];
   var b=document.createElement('button');b.id='song-btn';b.type='button';
-  function show(on){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop the song':'Play the song');b.innerHTML=(on?'<i>■</i>':'<i>♪</i>')+'<span>'+(on?'Stop song':'Play song')+'</span>'}
-  function stop(){if(au)au.pause();if(box){box.remove();box=null}show(false)}
+  function show(on){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop the song':'Play the song');b.title=on?'Stop the song':'Play the song';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M11 5 6.5 9H3v6h3.5L11 19z"/>'+(on?'<path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>':'<path d="m16 9.5 5 5m0-5-5 5"/>')+'</svg>'} // speaker = playing, crossed speaker = muted
+  function wait(on){EV.forEach(function(e){document[on?'addEventListener':'removeEventListener'](e,first,{capture:true,passive:true})})}
+  function first(e){
+    if(e.target.closest&&e.target.closest('#song-btn'))return; // the button has its own click
+    if(!file&&e.type!=='click')return;
+    play()}
+  function stop(){want=false;wait(false);if(au)au.pause();if(box){box.remove();box=null}show(false)}
   function play(){
-    if(file){
-      if(!au){au=new Audio(file);au.loop=true;
-        document.addEventListener('visibilitychange',function(){if(document.hidden){au.back=!au.paused;au.pause()}else if(au.back)au.play().catch(stop)})}
-      return au.play().then(function(){done=true;show(true)})}
+    want=true;show(true);
+    if(file){au.play().then(function(){if(want)wait(false);else au.pause()}).catch(function(){});return} // blocked: the next touch tries again
+    if(box)return;
     box=document.createElement('div');box.id='song-box';
     var f=document.createElement('iframe');f.title=title;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
     f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+id;
-    box.appendChild(f);document.body.appendChild(box);done=true;show(true);return Promise.resolve()}
-  b.onclick=function(){done=true;if(box||(au&&!au.paused))stop();else play().catch(stop)};
-  function first(e){
-    if(done){document.removeEventListener('click',first,true);return}
-    if(e.target.closest&&e.target.closest('#song-btn,a,input,select,textarea,label'))return; // not while opening a map or filling the RSVP
-    play().catch(function(){})}
-  document.addEventListener('click',first,true);
-  show(false);document.body.appendChild(b);
-  if(file)play().catch(function(){}); // the few browsers that allow sound at once
+    box.appendChild(f);document.body.appendChild(box);wait(false)}
+  b.onclick=function(){if(file?!au.paused:box)stop();else play()};
+  show(!!file);document.body.appendChild(b);wait(true);
+  if(file){
+    au=new Audio(file);au.loop=true;au.preload='auto';play();
+    document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(want)play()});
+    window.addEventListener('pageshow',function(){if(want&&au.paused)play()})}
 })();
 </script></body>
 </html>
