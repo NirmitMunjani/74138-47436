@@ -239,13 +239,18 @@
 @media (min-width:1280px){.framer-heitmu{translate:0 -26px}}
 @media (max-width:400px){.framer-1oo8w6t p,.framer-a0vdon p{--framer-font-size:9px!important}}
 @media (max-width:340px){.framer-1oo8w6t p,.framer-a0vdon p{--framer-font-size:8px!important}}
-/* the groom's family logo under "On The Following Events", with its own small arrow: both hang on the heading, so they move with it (the design's arrow slides at another speed) */
-[data-framer-name="Label — Events Intro"]{--logo:76px;overflow:visible!important;translate:0 -20px}
-[data-framer-name="Label — Events Intro"]::after{content:"";position:absolute;left:50%;top:calc(100% + 10px);width:var(--logo);height:calc(var(--logo)*.807 + 33px);margin-left:calc(var(--logo)/-2);pointer-events:none;
- background:url("./assets/external/framerusercontent.com/images/family-logo.webp") top/100% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' fill='none' stroke='%23b37443' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 1v29M2 24l6 6 6-6'/%3E%3C/svg%3E") bottom/12.5px 25px no-repeat}
+/* the groom's family logo between the shlok and his parents' names; it hangs on the parents' line. --down moves every line below the shlok down to make room */
+[data-framer-name="Invitation Details"]{--logo:76px;--down:46px;--head:14px}
+[data-framer-name="Invitation Details"] :is([data-framer-name="Groom Parents"],[data-framer-name="Invitation Line"],[data-framer-name="Groom Name — Shiv"],[data-framer-name="Ampersand — and"],[data-framer-name="Bride Name — Yashvi"],[data-framer-name="Label — Daughter of"],[data-framer-name="Bride Parents"]){translate:0 var(--down)}
+[data-framer-name="Groom Parents"],[data-framer-name="Label — Events Intro"]{overflow:visible!important}
+[data-framer-name="Groom Parents"]::before{content:"";position:absolute;left:50%;bottom:calc(100% + 11px);width:var(--logo);height:calc(var(--logo)*.807);margin-left:calc(var(--logo)/-2);pointer-events:none;background:url("./assets/external/framerusercontent.com/images/family-logo.webp") center/100% auto no-repeat}
+/* a small arrow that moves with the heading (the design's own arrow slides at another speed) */
+[data-framer-name="Label — Events Intro"]{translate:0 var(--head)}
+[data-framer-name="Label — Events Intro"]::after{content:"";position:absolute;left:50%;top:calc(100% + 14px);width:20px;height:40px;margin-left:-10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' fill='none' stroke='%23b37443' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 1v29M2 24l6 6 6-6'/%3E%3C/svg%3E") center/100% no-repeat}
 [data-framer-name="Scroll Arrow"]{visibility:hidden!important}
-@media (min-width:768px){[data-framer-name="Label — Events Intro"]{--logo:94px}}
-@media (min-width:1280px){[data-framer-name="Label — Events Intro"]{--logo:122px;translate:0 -30px}}
+@media (min-width:768px){[data-framer-name="Invitation Details"]{--logo:94px;--down:62px;--head:56px}}
+@media (min-width:1280px){[data-framer-name="Invitation Details"]{--logo:122px;--down:58px;--head:30px}}
+@media (max-width:767px){[data-framer-name="Invitation Details"] :is([data-framer-name="Ampersand — and"]){translate:0 38px}[data-framer-name="Invitation Details"] :is([data-framer-name="Bride Name — Yashvi"],[data-framer-name="Label — Daughter of"],[data-framer-name="Bride Parents"]){translate:0 26px}}
 
 .framer-snvp5b p,.framer-1cwzkls p,.framer-10yr4e6 p,.framer-v5jxuv p,.framer-1q0uk9e p,.framer-113vgwu p{--framer-font-size:16px!important}
 .framer-1q0uk9e p,.framer-113vgwu p{--framer-font-size:32px!important}</style></head>
